@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<ruleset name="pfrenssen_drupal_sniffs">
+  <description>The coding standard of this package: the strict example setup it ships.</description>
+
+  <file>PFrenssenDrupalSniffs</file>
+  <file>tests</file>
+
+  <!-- Test fixtures contain violations on purpose. -->
+  <exclude-pattern>tests/Sniffs/*/data/*</exclude-pattern>
+
+  <rule ref="./examples/phpcs.xml.dist"/>
+
+  <!-- The package contains PHP only. -->
+  <arg name="extensions" value="php"/>
+</ruleset>

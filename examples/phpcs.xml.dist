@@ -1,0 +1,143 @@
+<?xml version="1.0"?>
+<!--
+  A strict coding standard for a Drupal project.
+
+  Copy this file to the root of the project as phpcs.xml.dist and add the paths
+  to check, such as:
+
+    <file>web/modules/custom</file>
+    <file>web/themes/custom</file>
+
+  It combines Coder (Drupal, DrupalPractice), the sniffs of this package and a
+  selection of Slevomat sniffs that align custom code with Drupal core.
+
+  The file has no <file> entries of its own, so that another ruleset can also
+  reference it as a whole: PHP_CodeSniffer adds the <file> entries of every
+  referenced ruleset to the files to check.
+-->
+<ruleset name="drupal_strict">
+  <description>A strict coding standard for Drupal projects.</description>
+
+  <exclude-pattern>*/node_modules/*</exclude-pattern>
+  <exclude-pattern>*/vendor/*</exclude-pattern>
+  <!-- Minified files don't have to comply with coding standards. -->
+  <exclude-pattern>*\.min\.css</exclude-pattern>
+  <exclude-pattern>*\.min\.js</exclude-pattern>
+
+  <!-- The extensions that Coder checks. -->
+  <arg name="extensions" value="php,module,inc,install,test,profile,theme,info,yml"/>
+  <!-- Use colors in output. -->
+  <arg name="colors"/>
+  <!-- Show progress. -->
+  <arg value="p"/>
+  <!-- Run in parallel. -->
+  <arg name="parallel" value="10"/>
+  <!-- Output logs wide enough so important information is not truncated. -->
+  <arg name="report-width" value="180"/>
+  <!-- Report paths relative to the checkout, so they can be opened from an IDE. -->
+  <arg name="basepath" value="./"/>
+
+  <!-- Coder. -->
+  <rule ref="Drupal">
+    <!-- Splitting up long arrays makes code less readable. https://www.drupal.org/node/3185082 -->
+    <exclude name="Drupal.Arrays.Array.LongLineDeclaration"/>
+  </rule>
+  <rule ref="DrupalPractice"/>
+
+  <!-- PFrenssenDrupalSniffs. See README.md for what each sniff checks. -->
+  <rule ref="PFrenssenDrupalSniffs.Classes.DisallowPrivateVisibility"/>
+  <rule ref="PFrenssenDrupalSniffs.Commenting.DocCommentFill"/>
+  <rule ref="PFrenssenDrupalSniffs.Commenting.InlineCommentFill"/>
+  <rule ref="PFrenssenDrupalSniffs.Commenting.RequireFunctionDocTags"/>
+  <rule ref="PFrenssenDrupalSniffs.ControlStructures.RequireCompactTernary"/>
+  <rule ref="PFrenssenDrupalSniffs.ControlStructures.RequireEmptyForNullOrEmptyString"/>
+  <rule ref="PFrenssenDrupalSniffs.Drupal.DrupalServiceFacade"/>
+  <rule ref="PFrenssenDrupalSniffs.Functions.RequireCompactCall"/>
+  <rule ref="PFrenssenDrupalSniffs.PHPUnit.DisallowMarkTestSkipped">
+    <include-pattern>*/tests/src/*</include-pattern>
+  </rule>
+  <rule ref="PFrenssenDrupalSniffs.PHPUnit.DisallowRoleCreationInExistingSiteTests"/>
+
+  <!-- Require a strict types declaration in every PHP file. -->
+  <!-- @see https://www.drupal.org/project/coder/issues/3473534 -->
+  <rule ref="SlevomatCodingStandard.TypeHints.DeclareStrictTypes">
+    <properties>
+      <property name="linesCountBeforeDeclare" value="1"/>
+      <property name="linesCountAfterDeclare" value="1"/>
+      <property name="spacesCountAroundEqualsSign" value="0"/>
+    </properties>
+  </rule>
+
+  <!-- Declare nullable types as such: ?Foo $foo = NULL. -->
+  <rule ref="SlevomatCodingStandard.TypeHints.NullableTypeForNullDefaultValue"/>
+
+  <!-- Format return type declarations as core does: "): string". -->
+  <rule ref="SlevomatCodingStandard.TypeHints.ReturnTypeHintSpacing"/>
+
+  <!-- Require a type on class constants. -->
+  <rule ref="SlevomatCodingStandard.TypeHints.ClassConstantTypeHint"/>
+
+  <!-- Require constructor property promotion, as in current core code. -->
+  <rule ref="SlevomatCodingStandard.Classes.RequireConstructorPropertyPromotion"/>
+
+  <!-- Put method signatures on a single line; constructors with promoted properties keep one parameter per line. -->
+  <rule ref="SlevomatCodingStandard.Classes.RequireSingleLineMethodSignature">
+    <properties>
+      <property name="maxLineLength" value="0"/>
+      <property name="excludedMethodPatterns" type="array">
+        <element value="/^__construct$/"/>
+      </property>
+    </properties>
+  </rule>
+
+  <!--
+    Import namespaced names with use statements, and keep global names fully
+    qualified (\Drupal, \DateTime, \strlen()). Unlike Coder's
+    Drupal.Classes.FullyQualifiedNamespace, this also covers attributes and
+    namespaced functions and constants.
+  -->
+  <rule ref="SlevomatCodingStandard.Namespaces.ReferenceUsedNamesOnly">
+    <properties>
+      <property name="allowFullyQualifiedGlobalClasses" value="true"/>
+      <property name="allowFullyQualifiedGlobalFunctions" value="true"/>
+      <property name="allowFullyQualifiedGlobalConstants" value="true"/>
+      <property name="allowFallbackGlobalFunctions" value="true"/>
+      <property name="allowFallbackGlobalConstants" value="true"/>
+    </properties>
+  </rule>
+
+  <!-- Sort use statements, including the ones added by the fixer above. -->
+  <rule ref="SlevomatCodingStandard.Namespaces.AlphabeticallySortedUses">
+    <properties>
+      <property name="caseSensitive" value="true"/>
+    </properties>
+  </rule>
+
+  <!-- Forbid tags that IDEs add but the Drupal documentation standards do not use. -->
+  <rule ref="SlevomatCodingStandard.Commenting.ForbiddenAnnotations">
+    <properties>
+      <property name="forbiddenAnnotations" type="array">
+        <element value="@author"/>
+        <element value="@created"/>
+        <element value="@copyright"/>
+        <element value="@license"/>
+        <element value="@package"/>
+        <element value="@version"/>
+      </property>
+    </properties>
+  </rule>
+
+  <!-- Forbid doc comments that IDEs generate and that say nothing. -->
+  <rule ref="SlevomatCodingStandard.Commenting.ForbiddenComments">
+    <properties>
+      <property name="forbiddenCommentPatterns" type="array">
+        <element value="/@inheritDoc/"/>
+        <element value="/^Class [a-zA-Z]*\.$/"/>
+        <element value="/^Interface [a-zA-Z]*\.$/"/>
+        <element value="/^[a-zA-Z]* constructor\.$/"/>
+        <element value="/^Constructor\.$/"/>
+      </property>
+    </properties>
+  </rule>
+
+</ruleset>

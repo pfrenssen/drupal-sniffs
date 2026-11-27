@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<ruleset name="PFrenssenDrupalSniffs">
+  <description>Sniffs that align Drupal projects with the conventions of Drupal core.</description>
+
+  <!--
+    Referencing this standard as a whole enables every sniff in the Sniffs
+    directory. Projects normally pick individual sniffs instead; see README.md.
+  -->
+</ruleset>
