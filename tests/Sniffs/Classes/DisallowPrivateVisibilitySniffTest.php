@@ -20,9 +20,21 @@ class DisallowPrivateVisibilitySniffTest extends SniffTestCase {
       9 => 'PrivateForbidden',
       15 => 'PrivateForbidden',
       19 => 'PrivateForbidden',
-      24 => 'PrivateForbidden',
-      26 => 'PrivateForbidden',
+      20 => 'PrivateForbidden',
+      25 => 'PrivateForbidden',
+      27 => 'PrivateForbidden',
+      38 => 'PrivateForbidden',
+      45 => 'PrivateForbidden',
+      54 => 'PrivateForbidden',
+      56 => 'PrivateForbidden',
     ], $file);
+  }
+
+  /**
+   * Tests that the fixer replaces private with protected.
+   */
+  public function testFixes(): void {
+    $this->assertFixed($this->checkFile('DisallowPrivateVisibility.php'));
   }
 
 }
