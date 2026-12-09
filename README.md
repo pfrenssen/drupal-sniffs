@@ -92,7 +92,7 @@ $ vendor/bin/phpcbf
 
 | Sniff | 🔧 | Purpose |
 | --- | --- | --- |
-| [Classes.DisallowPrivateVisibility](#pfrenssendrupalsniffsclassesdisallowprivatevisibility) | | `protected` instead of `private`, as in core. |
+| [Classes.DisallowPrivateVisibility](#pfrenssendrupalsniffsclassesdisallowprivatevisibility) | 🔧 | `protected` instead of `private`, as in core. |
 | [Commenting.DocCommentFill](#pfrenssendrupalsniffscommentingdoccommentfill) | 🔧 | Wraps doc comments as close to 80 characters as possible. |
 | [Commenting.InlineCommentFill](#pfrenssendrupalsniffscommentinginlinecommentfill) | 🔧 | Wraps `//` comments as close to 80 characters as possible. |
 | [Commenting.RequireFunctionDocTags](#pfrenssendrupalsniffscommentingrequirefunctiondoctags) | | `@param` and `@return` in every function doc comment. |
@@ -127,6 +127,14 @@ private function buildLabel(): string {}
 // Correct.
 protected function buildLabel(): string {}
 ```
+
+**Fixer.** Replaces `private` with `protected`. Private members are not
+inherited, protected ones are. A subclass that declares a member with the same
+name as a fixed one must then match it: a compatible method signature, the same
+property type, and `protected` or `public` visibility. PHP stops with a fatal
+error when it loads a subclass that does not, for example a subclass in a file
+that PHP_CodeSniffer does not check. Run PHPStan or the tests after `phpcbf` to
+find these.
 
 Error code: `PrivateForbidden`.
 
