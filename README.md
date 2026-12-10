@@ -128,6 +128,15 @@ private function buildLabel(): string {}
 protected function buildLabel(): string {}
 ```
 
+**Final classes and enums.** Members of a `final` class, including a
+`final readonly` class, and of an enum are not reported. Neither can be
+subclassed, so `protected` allows nothing there that `private` does not. Drupal
+core prefers `private` in its final classes, and linters such as
+[Mago](https://mago.carthage.software/) report `protected` members in final
+classes and enums as redundant. Members of anonymous classes are still
+reported: `class_alias()` gives an anonymous class a name that a class can
+extend.
+
 **Fixer.** Replaces `private` with `protected`. Private members are not
 inherited, protected ones are. A subclass that declares a member with the same
 name as a fixed one must then match it: a compatible method signature, the same

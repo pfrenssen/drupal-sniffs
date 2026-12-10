@@ -51,8 +51,63 @@ enum ExampleEnum {
 
   case A;
 
-  protected const D = 4;
+  private const D = 4;
 
-  protected function g(): void {}
+  private function g(): void {}
+
+}
+
+final class FinalExample {
+
+  private const E = 5;
+
+  private int $h = 6;
+
+  public function __construct(
+    private int $finalPromoted,
+  ) {}
+
+  private function i(): void {}
+
+  // An anonymous class can be extended through class_alias().
+  public function j(): object {
+    return new class {
+
+      protected function k(): void {}
+
+    };
+  }
+
+}
+
+final class FinalTraitUser {
+
+  use ExampleTrait {
+    e as private l;
+  }
+
+}
+
+final readonly class FinalReadonlyExample {
+
+  private int $m;
+
+}
+
+readonly final class ReadonlyFinalExample {
+
+  private int $n;
+
+}
+
+readonly class ReadonlyExample {
+
+  protected int $o;
+
+}
+
+abstract class AbstractExample {
+
+  protected function p(): void {}
 
 }

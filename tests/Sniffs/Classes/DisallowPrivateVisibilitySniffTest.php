@@ -12,7 +12,7 @@ use PFrenssenDrupalSniffs\Tests\Sniffs\SniffTestCase;
 class DisallowPrivateVisibilitySniffTest extends SniffTestCase {
 
   /**
-   * Tests that every private member is reported.
+   * Tests that private members outside final classes and enums are reported.
    */
   public function testErrors(): void {
     $file = $this->checkFile('DisallowPrivateVisibility.php');
@@ -25,8 +25,9 @@ class DisallowPrivateVisibilitySniffTest extends SniffTestCase {
       27 => 'PrivateForbidden',
       38 => 'PrivateForbidden',
       45 => 'PrivateForbidden',
-      54 => 'PrivateForbidden',
-      56 => 'PrivateForbidden',
+      76 => 'PrivateForbidden',
+      105 => 'PrivateForbidden',
+      111 => 'PrivateForbidden',
     ], $file);
   }
 
